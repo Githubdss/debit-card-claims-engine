@@ -1,0 +1,13 @@
+flowchart TD
+    A[Customer Reports Dispute] --> B[Claim Intake]
+    B --> C[Transaction Retrieval]
+    C --> D[Transaction Validation]
+    D --> E[Fraud Checks]
+    E --> F[Provisional Credit Decision]
+    F --> G{Card Network?}
+    G -->|Visa| H[VROL Dispute Submission]
+    G -->|Mastercard| I[DRS Dispute Submission]
+    H --> J[Merchant Representment]
+    I --> J
+    J --> K[Final Decision]
+    K --> L[Customer Notification]

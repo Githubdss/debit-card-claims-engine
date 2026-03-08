@@ -1,0 +1,12 @@
+flowchart TD
+    A[Claim Intake API] --> B[Transaction Lookup Module]
+    B --> C[Transaction Matching Module]
+    C --> D[Rules Engine]
+    D --> E[Fraud Engine]
+    E --> F[Decision Engine]
+    F --> G{Network Router}
+    G -->|Visa| H[VROL Workflow Module]
+    G -->|Mastercard| I[DRS Workflow Module]
+    H --> J[Audit Log]
+    I --> J
+    J --> K[Examiner UI]

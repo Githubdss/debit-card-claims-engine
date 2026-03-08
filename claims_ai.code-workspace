@@ -1,0 +1,13 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "venv/bin/python",
+    "python.analysis.extraPaths": ["./app"],
+    "editor.formatOnSave": true,
+    "files.exclude": {
+      "**/__pycache__": true
+    }
+  }
+}

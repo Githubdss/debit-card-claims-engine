@@ -1,0 +1,12 @@
+flowchart TD
+    A[Claim Intake] --> B[Transaction Lookup]
+    B --> C[Transaction Matching]
+    C --> D[Rules Engine]
+    D --> E[Fraud Engine]
+    E --> F[Decision Engine]
+    F --> G{Network Router}
+    G -->|Visa| H[VROL Workflow]
+    G -->|Mastercard| I[DRS Workflow]
+    H --> J[Representment]
+    I --> J
+    J --> K[Final Decision]

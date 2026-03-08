@@ -1,0 +1,67 @@
+[
+  {
+    "transaction_id": "TXN1001",
+    "card_number": "4111111111111111",
+    "amount": 42.50,
+    "merchant": "Amazon",
+    "mcc": "5942",
+    "date": "2024-01-15",
+    "city": "Seattle",
+    "state": "WA",
+    "channel": "ecommerce",
+    "auth_code": "A12345",
+    "status": "posted"
+  },
+  {
+    "transaction_id": "TXN1002",
+    "card_number": "4111111111111111",
+    "amount": 18.99,
+    "merchant": "Starbucks",
+    "mcc": "5814",
+    "date": "2024-01-16",
+    "city": "Moorpark",
+    "state": "CA",
+    "channel": "pos",
+    "auth_code": "B99887",
+    "status": "posted"
+  },
+  {
+    "transaction_id": "TXN1003",
+    "card_number": "4111111111111111",
+    "amount": 120.00,
+    "merchant": "Walmart",
+    "mcc": "5411",
+    "date": "2024-01-20",
+    "city": "Simi Valley",
+    "state": "CA",
+    "channel": "pos",
+    "auth_code": "C55421",
+    "status": "posted"
+  },
+  {
+    "transaction_id": "TXN2001",
+    "card_number": "5500000000000004",
+    "amount": 9.99,
+    "merchant": "Netflix",
+    "mcc": "4899",
+    "date": "2024-01-10",
+    "city": "Los Angeles",
+    "state": "CA",
+    "channel": "recurring",
+    "auth_code": "D11223",
+    "status": "posted"
+  },
+  {
+    "transaction_id": "TXN2002",
+    "card_number": "5500000000000004",
+    "amount": 250.00,
+    "merchant": "Best Buy",
+    "mcc": "5732",
+    "date": "2024-01-22",
+    "city": "Thousand Oaks",
+    "state": "CA",
+    "channel": "pos",
+    "auth_code": "E77889",
+    "status": "posted"
+  }
+]
