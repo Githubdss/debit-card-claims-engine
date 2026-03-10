@@ -1,0 +1,20 @@
+{
+  "python.defaultInterpreterPath": "venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "./app"
+  ],
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "files.exclude": {
+    "**/__pycache__": true
+  },
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:system",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
+}

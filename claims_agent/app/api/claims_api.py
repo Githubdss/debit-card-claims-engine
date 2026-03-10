@@ -2,7 +2,7 @@ from fastapi import APIRouter
 from app.agents.claims_agent import ClaimsAgent
 from app.models.claim import Claim
 from pydantic import BaseModel
-from typing import Optional
+from typing import List, Optional
 from app.services.matching import find_best_match
 from app.services.rules_engine import apply_reg_e_rules
 
@@ -19,7 +19,7 @@ class ClaimRequest(BaseModel):
     date: str
     merchant: Optional[str] = None
     dispute_reason: Optional[str] = "unauthorized"
-
+    evidence_provided: List[str] = []
 
 @router.post("/evaluate")
 def evaluate_claim(request: ClaimRequest):
