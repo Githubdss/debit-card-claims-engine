@@ -1,5 +1,7 @@
 from typing import List
-
+from app.models.decision_result import DecisionResult
+from app.services.mastercard_drs import process_mc_claim
+from app.services.visa_vrol import process_visa_claim
 
 def evaluate_evidence(provided: List[str], required: List[str]) -> bool:
     """
@@ -48,4 +50,35 @@ def simulate_network_decision(network: str, reason_code: str, evidence_complete:
         "decision": "approved",
         "reason": "Sufficient documentation",
         "final_state": "closed"
+    }
+
+def process_claim(claim: dict):
+    network = (claim.get("network") or "").lower()
+
+    if not network:
+        card = claim.get("card_number", "")
+        if card.startswith("4"):
+            network = "visa"
+        elif card.startswith("5"):
+            network = "mastercard"
+        else:
+            return DecisionResult(
+                network="unknown",
+                reason_code=claim.get("reason_code", ""),
+                evidence_required=[],
+                evidence_provided=claim.get("evidence_provided", []),
+                evidence_missing=[],
+                evidence_complete=False,
+                decision="rejected",
+                decision_path=["Unable to determine network from card number"]
+            )
+
+    if network == "mastercard":
+        return process_mc_claim(claim)
+
+    if network == "visa":
+        return process_visa_claim(claim)
+
+    return {
+        "error": f"Unsupported network: {network}"
     }
